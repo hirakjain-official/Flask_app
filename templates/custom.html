@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Sizes - Pipe Cutting Optimizer</title>
+    <link href="https://cdn.replit.com/agent/bootstrap-agent-dark-theme.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <div class="card">
+                    <div class="card-header text-center">
+                        <h1 class="card-title mb-0">
+                            <i class="fas fa-cogs me-2"></i>
+                            Custom Pipe Sizes
+                        </h1>
+                    </div>
+                    <div class="card-body">
+                        <!-- Flash messages -->
+                        {% with messages = get_flashed_messages(with_categories=true) %}
+                            {% if messages %}
+                                {% for category, message in messages %}
+                                    <div class="alert alert-{{ 'danger' if category == 'error' else category }} alert-dismissible fade show" role="alert">
+                                        {{ message }}
+                                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                    </div>
+                                {% endfor %}
+                            {% endif %}
+                        {% endwith %}
+
+                        <p class="text-muted mb-4">
+                            Define your own custom pipe sizes for optimization
+                        </p>
+
+                        <form method="POST" action="{{ url_for('optimize_custom') }}" id="customForm">
+                            <div class="mb-3">
+                                <label for="stock_length" class="form-label">
+                                    <i class="fas fa-ruler me-1"></i>
+                                    Stock Pipe Length (mm)
+                                </label>
+                                <input type="number" 
+                                       class="form-control" 
+                                       id="stock_length" 
+                                       name="stock_length" 
+                                       required 
+                                       min="1" 
+                                       placeholder="Enter length in millimeters">
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="num_sizes" class="form-label">
+                                    <i class="fas fa-hashtag me-1"></i>
+                                    Number of Different Cut Sizes
+                                </label>
+                                <input type="number" 
+                                       class="form-control" 
+                                       id="num_sizes" 
+                                       name="num_sizes" 
+                                       required 
+                                       min="1" 
+                                       max="10"
+                                       value="3"
+                                       onchange="updateSizeInputs()">
+                                <div class="form-text">Enter how many different sizes you need (1-10)</div>
+                            </div>
+
+                            <div id="size-inputs" class="mb-3">
+                                <!-- Size inputs will be generated here -->
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="top_n" class="form-label">
+                                    <i class="fas fa-list-ol me-1"></i>
+                                    Number of Best Combinations
+                                </label>
+                                <input type="number" 
+                                       class="form-control" 
+                                       id="top_n" 
+                                       name="top_n" 
+                                       value="10" 
+                                       required 
+                                       min="1" 
+                                       max="100">
+                                <div class="form-text">How many optimal combinations to display (1-100)</div>
+                            </div>
+
+                            <div class="d-grid mb-3">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="fas fa-calculator me-2"></i>
+                                    Calculate Optimal Cuts
+                                </button>
+                            </div>
+                        </form>
+
+                        <div class="d-grid">
+                            <a href="{{ url_for('index') }}" class="btn btn-outline-secondary">
+                                <i class="fas fa-arrow-left me-1"></i>
+                                Use Predefined Sizes
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h6 class="card-title">
+                                <i class="fas fa-lightbulb me-1"></i>
+                                Tips for Custom Sizes
+                            </h6>
+                            <ul class="mb-0">
+                                <li>Enter sizes in millimeters</li>
+                                <li>Make sure all sizes are smaller than your stock length</li>
+                                <li>The optimizer will find the best combinations to minimize waste</li>
+                                <li>You can enter up to 10 different cut sizes</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function updateSizeInputs() {
+            const numSizes = parseInt(document.getElementById('num_sizes').value);
+            const container = document.getElementById('size-inputs');
+            
+            // Clear existing inputs
+            container.innerHTML = '';
+            
+            // Create new inputs
+            for (let i = 1; i <= numSizes; i++) {
+                const div = document.createElement('div');
+                div.className = 'mb-2';
+                div.innerHTML = `
+                    <label for="size_${i}" class="form-label">
+                        <i class="fas fa-cut me-1"></i>
+                        Cut Size ${i} (mm)
+                    </label>
+                    <input type="number" 
+                           class="form-control" 
+                           id="size_${i}" 
+                           name="size_${i}" 
+                           required 
+                           min="1" 
+                           placeholder="Enter size ${i} in millimeters">
+                `;
+                container.appendChild(div);
+            }
+        }
+        
+        // Initialize with default number of inputs
+        document.addEventListener('DOMContentLoaded', function() {
+            updateSizeInputs();
+        });
+    </script>
+</body>
+</html>

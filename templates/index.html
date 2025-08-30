@@ -67,13 +67,20 @@
                                 <div class="form-text">How many optimal combinations to display (1-100)</div>
                             </div>
 
-                            <div class="d-grid">
+                            <div class="d-grid mb-3">
                                 <button type="submit" class="btn btn-primary btn-lg">
                                     <i class="fas fa-calculator me-2"></i>
                                     Calculate Optimal Cuts
                                 </button>
                             </div>
                         </form>
+
+                        <div class="d-grid">
+                            <a href="{{ url_for('custom') }}" class="btn btn-outline-secondary">
+                                <i class="fas fa-cogs me-1"></i>
+                                Use Custom Sizes
+                            </a>
+                        </div>
                     </div>
                 </div>
 
