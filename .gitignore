@@ -1,0 +1,29 @@
+# Python bytecode / cache
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+venv/
+.venv/
+
+# Environment variables / secrets
+.env
+.env.*
+
+# Flask instance folder (holds runtime files)
+instance/
+
+# SQLite databases (if any local testing DBs)
+*.sqlite3
+
+# Packaging stuff
+*.egg-info/
+
+# IDE/editor junk
+.DS_Store
+.idea/
+.vscode/
+
+# Logs
+*.log
+
