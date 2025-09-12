@@ -33,7 +33,7 @@ def optimize():
             return redirect(url_for('index'))
         
         # Predefined sizes as per the original code
-        sizes = [2000, 2500, 3000, 1440, 1140, 940]
+        sizes = [2000, 2500, 3000, 1437, 1137, 937]
         
         # Run optimization
         results = find_best_combinations(stock_length, sizes, top_n)
